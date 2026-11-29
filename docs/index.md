@@ -17,24 +17,388 @@ window.MathJax = {
 </script>
 <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-# Descubrimiento de Sistemas Dinámicos Continuos mediante Machine Learning
+<style>
+/* ==========================================================
+   FIUNA · SIR Machine Learning project — visual theme
+   Self-contained so the page works with GitHub Pages/Jekyll.
+   ========================================================== */
+:root {
+  --sir-ink: #17243b;
+  --sir-muted: #607089;
+  --sir-navy: #10233f;
+  --sir-blue: #2563eb;
+  --sir-cyan: #22c7c7;
+  --sir-coral: #ff786b;
+  --sir-surface: #ffffff;
+  --sir-page: #f3f6fb;
+  --sir-border: #e3eaf3;
+  --sir-shadow: 0 14px 38px rgba(20, 42, 74, .08);
+}
 
-## Caso de estudio: dinámica epidemiológica SIR de Chile (2020–2021)
+html { scroll-behavior: smooth; }
+body {
+  background: var(--sir-page) !important;
+  color: var(--sir-ink) !important;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+               "Segoe UI", sans-serif !important;
+  line-height: 1.75;
+}
+.main-content, .markdown-body, .page-content, main {
+  color: var(--sir-ink);
+  font-family: inherit;
+  line-height: 1.75;
+}
+.main-content {
+  max-width: 1120px !important;
+  padding: 2.25rem clamp(1rem, 3vw, 2.5rem) 4rem !important;
+  margin: 0 auto !important;
+}
+.markdown-body {
+  max-width: 1120px !important;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 4rem !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+}
 
-**Proyecto semestral — Machine Learning I (23433)**  
+.project-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 0 1.6rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 26px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(34,199,199,.26), transparent 27%),
+    radial-gradient(circle at 8% 100%, rgba(37,99,235,.30), transparent 34%),
+    linear-gradient(130deg, #0b1930 0%, #132c4d 55%, #164b66 100%);
+  box-shadow: 0 22px 55px rgba(13, 34, 62, .20);
+}
+.project-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 330px;
+  height: 330px;
+  right: -120px;
+  bottom: -205px;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 50%;
+  box-shadow: 0 0 0 30px rgba(255,255,255,.025),
+              0 0 0 65px rgba(255,255,255,.02);
+}
+.project-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 1.15rem;
+  color: #a8f4ed;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.project-hero .eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sir-cyan);
+  box-shadow: 0 0 0 5px rgba(34,199,199,.13);
+}
+.project-hero h1 {
+  max-width: 850px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  color: #fff !important;
+  background: transparent !important;
+  font-size: clamp(2.1rem, 5vw, 3.6rem) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.045em;
+  line-height: 1.08 !important;
+}
+.project-hero h1 span {
+  display: block;
+  color: #7fe4dc;
+}
+.project-hero .hero-subtitle {
+  max-width: 760px;
+  margin: 1.1rem 0 1.4rem;
+  color: #d7e5f2;
+  font-size: clamp(1rem, 2vw, 1.18rem);
+}
+.project-hero .hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 0 0 1.8rem;
+}
+.project-hero .hero-tags span {
+  padding: .35rem .75rem;
+  border: 1px solid rgba(255,255,255,.19);
+  border-radius: 999px;
+  color: #eef8ff;
+  background: rgba(255,255,255,.08);
+  font-size: .78rem;
+  font-weight: 650;
+}
+.project-hero .hero-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  max-width: 850px;
+  margin: 0 0 1.5rem;
+}
+.project-hero .hero-meta div {
+  padding: .8rem .95rem;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 13px;
+  background: rgba(255,255,255,.065);
+}
+.project-hero .hero-meta small {
+  display: block;
+  margin-bottom: .18rem;
+  color: #9eb9cf;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.project-hero .hero-meta strong {
+  color: #fff;
+  font-size: .91rem;
+  font-weight: 700;
+}
+.project-hero .hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+.project-hero .hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .72rem 1rem;
+  border: 1px solid rgba(255,255,255,.26);
+  border-radius: 11px;
+  color: #fff !important;
+  background: rgba(255,255,255,.09);
+  font-size: .87rem;
+  font-weight: 750;
+  text-decoration: none !important;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.project-hero .hero-links a.primary {
+  border-color: #7fe4dc;
+  color: #09263b !important;
+  background: #7fe4dc;
+}
+.project-hero .hero-links a:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.17);
+}
+.project-hero .hero-links a.primary:hover { background: #a2f4ed; }
 
-**Institución:** Facultad de Ingeniería, Universidad Nacional de Asunción (FIUNA)  
+.quick-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .85rem;
+  margin: 0 0 2.5rem;
+}
+.quick-stats .stat-card {
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--sir-border);
+  border-radius: 16px;
+  background: var(--sir-surface);
+  box-shadow: 0 7px 22px rgba(20,42,74,.045);
+}
+.quick-stats strong {
+  display: block;
+  color: var(--sir-navy);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 850;
+  letter-spacing: -.04em;
+  line-height: 1.2;
+}
+.quick-stats span {
+  display: block;
+  margin-top: .32rem;
+  color: var(--sir-muted);
+  font-size: .78rem;
+  font-weight: 650;
+}
 
-**Carrera:** Ingeniería Electrónica  
+.main-content h2, .markdown-body h2, h2 {
+  margin: 3rem 0 1.1rem !important;
+  padding: .9rem 1rem .9rem 1.15rem !important;
+  border: 1px solid var(--sir-border) !important;
+  border-left: 5px solid var(--sir-cyan) !important;
+  border-radius: 0 14px 14px 0;
+  color: var(--sir-navy) !important;
+  background: linear-gradient(100deg, #fff 0%, #f8fbff 100%) !important;
+  box-shadow: 0 5px 18px rgba(20,42,74,.035);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem) !important;
+  font-weight: 820 !important;
+  letter-spacing: -.025em;
+  line-height: 1.3 !important;
+}
+h3 {
+  margin: 2rem 0 .8rem !important;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--sir-border);
+  color: #1c4264 !important;
+  font-size: 1.16rem !important;
+  font-weight: 780 !important;
+  letter-spacing: -.015em;
+}
+h4 { color: #245b73 !important; font-weight: 750 !important; }
+p, li { color: #33445b; }
+p { margin: .8rem 0 1rem; }
+li { margin: .28rem 0; }
+li::marker { color: #159caa; font-weight: 800; }
+strong { color: #172f4b; }
 
-**Periodo académico:** 2026.2  
+/* Tables */
+table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.2rem 0 1.8rem;
+  overflow-x: auto;
+  border: 1px solid var(--sir-border) !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(20,42,74,.055);
+  font-size: .91rem;
+}
+thead { background: #122b49; }
+th {
+  padding: .82rem .9rem !important;
+  border: 0 !important;
+  color: #fff !important;
+  background: #122b49 !important;
+  font-size: .8rem;
+  font-weight: 750;
+  letter-spacing: .015em;
+  text-align: left;
+  white-space: nowrap;
+}
+td {
+  padding: .72rem .9rem !important;
+  border: 0 !important;
+  border-bottom: 1px solid #edf1f6 !important;
+  color: #31445c;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+tbody tr:nth-child(even) { background: #f6f9fc; }
+tbody tr:hover { background: #eaf7f7; }
+tbody tr:last-child td { border-bottom: 0 !important; }
 
-**Integrante:** Marcos Maldonado — [@marcosm2137](https://github.com/marcosm2137)
+/* Images and captions */
+p > img, img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.2rem auto;
+  padding: .45rem;
+  border: 1px solid var(--sir-border);
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: var(--sir-shadow);
+}
+p:has(> img) { margin: 1.6rem 0 .4rem; }
 
-**Enlaces del proyecto:**
+blockquote {
+  margin: 1.2rem 0;
+  padding: .85rem 1.15rem;
+  border-left: 4px solid var(--sir-cyan) !important;
+  border-radius: 0 12px 12px 0;
+  color: #34516b;
+  background: #eaf7f7;
+}
+blockquote p:last-child { margin-bottom: 0; }
+hr {
+  height: 1px;
+  margin: 2.5rem 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, #cbd8e6, transparent);
+}
+a { color: #176f9b; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #0b8790; }
+code {
+  padding: .13rem .38rem;
+  border: 1px solid #dce8f0;
+  border-radius: 6px;
+  color: #17566f !important;
+  background: #edf5f8 !important;
+  font-size: .88em;
+}
+pre {
+  padding: 1rem 1.15rem !important;
+  border: 1px solid #203e5d !important;
+  border-radius: 13px !important;
+  color: #e5f2ff !important;
+  background: #10233f !important;
+  box-shadow: var(--sir-shadow);
+}
+pre code { padding: 0; border: 0; color: inherit !important; background: transparent !important; }
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .25rem 0; }
 
-- [Repositorio fuente en GitHub](https://github.com/marcosm2137/ML1-2026.2_MarcosMaldonado)
-- [Notebook del proyecto](https://github.com/marcosm2137/ML1-2026.2_MarcosMaldonado/blob/main/ProyectoFinal/proyectoFinal_ML.ipynb)
+@media (max-width: 760px) {
+  .main-content, .markdown-body { padding: 1rem .85rem 2.5rem !important; }
+  .project-hero { padding: 1.65rem 1.25rem; border-radius: 19px; }
+  .project-hero .hero-meta { grid-template-columns: 1fr 1fr; }
+  .quick-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  h2 { margin-top: 2.2rem !important; }
+  table { font-size: .82rem; }
+  th, td { padding: .62rem .7rem !important; }
+}
+@media (max-width: 420px) {
+  .project-hero .hero-meta { grid-template-columns: 1fr; }
+  .project-hero .hero-links a { width: 100%; justify-content: center; }
+}
+@media print {
+  body { background: #fff !important; }
+  .project-hero { color: #fff !important; box-shadow: none; break-inside: avoid; }
+  .quick-stats .stat-card, table, img { box-shadow: none; }
+  h2, h3 { break-after: avoid; }
+}
+</style>
+
+<header class="project-hero">
+  <div class="eyebrow"><span class="eyebrow-dot"></span> Proyecto semestral · Machine Learning I (23433)</div>
+  <h1>Descubrimiento de Sistemas Dinámicos Continuos <span>mediante Machine Learning</span></h1>
+  <p class="hero-subtitle">Aprendizaje de campos vectoriales continuos para estudiar y pronosticar la dinámica epidemiológica SIR de Chile durante 2020–2021.</p>
+  <div class="hero-tags">
+    <span>COVID-19 · Chile</span>
+    <span>Modelo SIR</span>
+    <span>Ridge &amp; KRR RBF</span>
+    <span>Integración RK4</span>
+  </div>
+  <div class="hero-meta">
+    <div><small>Institución</small><strong>Facultad de Ingeniería · UNA</strong></div>
+    <div><small>Carrera</small><strong>Ingeniería Electrónica</strong></div>
+    <div><small>Periodo académico</small><strong>2026.2</strong></div>
+    <div><small>Asignatura</small><strong>Machine Learning I</strong></div>
+    <div><small>Integrante</small><strong>Marcos Maldonado</strong></div>
+    <div><small>Perfil</small><strong>@marcosm2137</strong></div>
+  </div>
+  <div class="hero-links">
+    <a class="primary" href="https://github.com/marcosm2137/ML1-2026.2_MarcosMaldonado" target="_blank" rel="noopener">Ver repositorio <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/marcosm2137/ML1-2026.2_MarcosMaldonado/blob/main/ProyectoFinal/proyectoFinal_ML.ipynb" target="_blank" rel="noopener">Abrir notebook <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<div class="quick-stats">
+  <div class="stat-card"><strong>455</strong><span>observaciones diarias</span></div>
+  <div class="stat-card"><strong>3</strong><span>compartimentos SIR</span></div>
+  <div class="stat-card"><strong>80 / 20</strong><span>partición entrenamiento / prueba</span></div>
+  <div class="stat-card"><strong>3 días</strong><span>horizonte de pronóstico documentado</span></div>
+</div>
 
 ---
 
