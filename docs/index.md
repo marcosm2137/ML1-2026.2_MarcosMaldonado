@@ -686,13 +686,13 @@ La comparación refuerza la importancia de utilizar siempre el baseline del mism
 
 ### 5.4 Pronósticos temporales
 
-![Pronósticos SIR fuera de muestra](img/resultados_2d.png)
+![Pronósticos SIR fuera de muestra](img/resultados_2d.png?v=20261128-2)
 
 **Figura 2. Pronósticos móviles a tres días para los compartimentos S, I y R.** Se muestran las observaciones originales y suavizadas, las predicciones de Ridge y KRR RBF, la persistencia y el límite entre entrenamiento y prueba. Cada punto pronosticado corresponde a un origen real distinto; la secuencia de puntos no es una única trayectoria libre integrada desde marzo hasta mayo.
 
 ### 5.5 Reconstrucción en el espacio de fases SIR
 
-![Pronósticos en el espacio de estados tridimensional](img/resultados_3d.png)
+![Pronósticos en el espacio de estados tridimensional](img/resultados_3d.png?v=20261128-2)
 
 **Figura 3. Espacio de fases SIR.** La trayectoria observada se conecta temporalmente; los extremos de pronósticos móviles de Ridge y KRR se representan como puntos, ya que cada uno parte de una condición inicial observada diferente.
 
